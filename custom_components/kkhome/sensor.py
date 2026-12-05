@@ -4,7 +4,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from homeassistant.components.sensor import SensorEntity, SensorEntityDescription
+from homeassistant.components.sensor import (
+    SensorDeviceClass,
+    SensorEntity,
+    SensorEntityDescription,
+    SensorStateClass,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import PERCENTAGE
 from homeassistant.core import HomeAssistant
@@ -24,7 +29,8 @@ class KKHomeSensorDescription(SensorEntityDescription):
 SENSORS = [
     KKHomeSensorDescription(
         key="battery",
-        translation_key="battery",
+        device_class=SensorDeviceClass.BATTERY,
+        state_class=SensorStateClass.MEASUREMENT,
         native_unit_of_measurement=PERCENTAGE,
         value_key="battery",
     )
@@ -40,8 +46,6 @@ async def async_setup_entry(
     coordinator = hass.data[DOMAIN][entry.entry_id]["coordinator"]
     entities: list[KKHomeBatterySensor] = []
     for device_id, lock in coordinator.data.locks.items():
-        if lock.battery_level is None:
-            continue
         entities.append(KKHomeBatterySensor(coordinator, device_id, SENSORS[0]))
     async_add_entities(entities)
 
@@ -50,7 +54,6 @@ class KKHomeBatterySensor(KKHomeEntity, SensorEntity):
     """Battery sensor for a KK Home lock."""
 
     entity_description: KKHomeSensorDescription
-    _attr_name = None
     _entity_suffix = "battery"
 
     def __init__(self, coordinator, device_id: str, description: KKHomeSensorDescription) -> None:
