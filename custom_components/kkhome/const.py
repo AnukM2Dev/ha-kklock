@@ -31,3 +31,7 @@ DEFAULT_STATUS_PATH = "/v3/device/get-open-status"
 DEFAULT_UNLOCK_PATH = "/v3/device/open-device"
 
 ATTR_RAW_STATE = "raw_state"
+
+# Locks paired to a G1 gateway are driven through the gateway, not directly.
+GATEWAY_LOCK_PATH = "/v3/gateway/set-lock-close"
+GATEWAY_UNLOCK_PATH = "/v3/gateway/set-lock-open"

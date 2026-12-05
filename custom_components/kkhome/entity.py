@@ -26,14 +26,27 @@ class KKHomeEntity(CoordinatorEntity[KKHomeCoordinator]):
         return self.coordinator.data.locks[self._device_id]
 
     @property
+    def available(self) -> bool:
+        """Available while the lock is in the latest poll and online."""
+        return (
+            super().available
+            and self._device_id in self.coordinator.data.locks
+            and self.device.online
+        )
+
+    @property
     def device_info(self) -> DeviceInfo:
         """Return device metadata."""
-        return DeviceInfo(
+        info = DeviceInfo(
             identifiers={(DOMAIN, self._device_id)},
-            manufacturer="Veise / Kaadas",
-            model=self.device.raw.get("model") or self.device.raw.get("productName"),
+            manufacturer="Veise / KK Home",
+            model=self.device.model,
+            sw_version=self.device.firmware,
             name=self.device.name,
         )
+        if self.device.master_sn:
+            info["via_device"] = (DOMAIN, self.device.master_sn)
+        return info
 
     @property
     def unique_id(self) -> str:

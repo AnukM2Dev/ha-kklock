@@ -39,9 +39,10 @@ class KKHomeLockEntity(KKHomeEntity, LockEntity):
     @property
     def extra_state_attributes(self) -> dict[str, object]:
         """Return extra state."""
-        return {
-            ATTR_RAW_STATE: self.device.raw,
-        }
+        attrs: dict[str, object] = {"gateway": self.device.master_sn}
+        if "openStatus" in self.device.raw:
+            attrs[ATTR_RAW_STATE] = self.device.raw.get("openStatus")
+        return attrs
 
     async def async_lock(self, **kwargs) -> None:
         """Lock the device."""

@@ -6,6 +6,16 @@ Forked from [dmckeown257/kklocks](https://github.com/dmckeown257/kklocks) with a
 
 Not affiliated with Veise, KK Home, Kaadas, or Home Assistant. Use at your own risk.
 
+## What changed in 0.3.0
+
+- Restored the full API client (0.2.0's last commit left `api.py` as a 100-line stub, so setup crashed)
+- Device list is posted with an empty body, as the app does, using app version 3.5.0 headers
+- Locks behind a G1 gateway are read from the gateway's `subDevices` (live battery and `openStatus`) and keep the gateway ESN
+- Lock and unlock for G1 locks go through `/v3/gateway/set-lock-close` and `/v3/gateway/set-lock-open` with `esn` + `masterSn`; stand-alone Wi-Fi locks keep the direct paths
+- The gateway is never created as a lock; battery placeholders over 100 are ignored
+- Battery sensor uses the battery device class; locks link to the gateway as `via_device`
+- Dropped the unused `bleak` requirement
+
 ## What changed in 0.2.0
 
 - Recursively walk the KK Home device-list payload (`children`, `subDevices`, `bindDevices`, `data.result`, etc.)
