@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 DOMAIN = "kkhome"
-PLATFORMS = ["lock", "sensor"]
+PLATFORMS = ["binary_sensor", "lock", "sensor"]
 
 CONF_ACCESS_TOKEN = "access_token"
 CONF_BASE_URL = "base_url"
@@ -35,3 +35,14 @@ ATTR_RAW_STATE = "raw_state"
 # Locks paired to a G1 gateway are driven through the gateway, not directly.
 GATEWAY_LOCK_PATH = "/v3/gateway/set-lock-close"
 GATEWAY_UNLOCK_PATH = "/v3/gateway/set-lock-open"
+
+GATEWAY_MANUFACTURER = "Veise / KK Home"
+
+
+def gateway_model(gateway: dict) -> str:
+    """Best model name for a gateway record, defaulting to the G1 bridge."""
+    raw = gateway.get("raw") or {}
+    for key in ("model", "productModel", "productName"):
+        if raw.get(key):
+            return str(raw[key])
+    return "G1 Wi-Fi bridge"

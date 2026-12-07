@@ -37,16 +37,18 @@ class KKHomeEntity(CoordinatorEntity[KKHomeCoordinator]):
     @property
     def device_info(self) -> DeviceInfo:
         """Return device metadata."""
-        info = DeviceInfo(
+        extra = {}
+        if self.device.master_sn:
+            # Passed at construction; assigning the key afterwards is deprecated.
+            extra["via_device"] = (DOMAIN, self.device.master_sn)
+        return DeviceInfo(
             identifiers={(DOMAIN, self._device_id)},
             manufacturer="Veise / KK Home",
             model=self.device.model,
             sw_version=self.device.firmware,
             name=self.device.name,
+            **extra,
         )
-        if self.device.master_sn:
-            info["via_device"] = (DOMAIN, self.device.master_sn)
-        return info
 
     @property
     def unique_id(self) -> str:
