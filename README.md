@@ -6,6 +6,12 @@ Forked from [dmckeown257/kklocks](https://github.com/dmckeown257/kklocks) with a
 
 Not affiliated with Veise, KK Home, Kaadas, or Home Assistant. Use at your own risk.
 
+## What changed in 0.3.1
+
+- Each G1 bridge now shows up as its own device, with a diagnostic "Connectivity" sensor that reports whether the KK cloud sees it online
+- Locks are linked under their G1 bridge (Connected via)
+- `via_device` is passed when the device info is built, which clears the Home Assistant 2027.12 deprecation warning
+
 ## What changed in 0.3.0
 
 - Restored the full API client (0.2.0's last commit left `api.py` as a 100-line stub, so setup crashed)
